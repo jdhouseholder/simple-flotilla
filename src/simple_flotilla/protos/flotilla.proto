@@ -9,8 +9,19 @@ service WorkerService {
 
 message HintRequest {}
 
+// The client checks each worker against its configured logical column range.
+message Shard {
+  uint64 start = 1;
+  uint64 stop = 2;
+  uint64 entries = 3;
+  uint64 bits_per_entry = 4;
+  bytes key = 5;
+}
+
 message HintResponse {
   bytes share = 1;
+  Shard shard = 2;
+  bytes db_id_hash = 3;
 }
 
 message AnswerRequest {
@@ -19,4 +30,6 @@ message AnswerRequest {
 
 message AnswerResponse {
   bytes share = 1;
+  Shard shard = 2;
+  bytes db_id_hash = 3;
 }

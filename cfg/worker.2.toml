@@ -3,11 +3,11 @@ port = "5002"
 
 [worker]
 id = 2
-key = "key"
+key = "4000d81c9cca143050ab06a29ecf489c7e862f0648f101eb31f4f4ed16a10d12"
 shard_start = 2222
 shard_stop = 3334
 
 entries = 30000
 bits_per_entry = 3520
 
-data_path = "/home/j/privacy/mpt-pir-py/sharded-demodata/accounts.bin"
+demo_seed = 0

@@ -3,7 +3,7 @@
 import grpc
 import warnings
 
-from . import flotilla_pb2 as flotilla__pb2
+from simple_flotilla import flotilla_pb2 as simple__flotilla_dot_flotilla__pb2
 
 GRPC_GENERATED_VERSION = '1.76.0'
 GRPC_VERSION = grpc.__version__
@@ -18,7 +18,7 @@ except ImportError:
 if _version_not_supported:
     raise RuntimeError(
         f'The grpc package installed is at version {GRPC_VERSION},'
-        + ' but the generated code in flotilla_pb2_grpc.py depends on'
+        + ' but the generated code in simple_flotilla/flotilla_pb2_grpc.py depends on'
         + f' grpcio>={GRPC_GENERATED_VERSION}.'
         + f' Please upgrade your grpc module to grpcio>={GRPC_GENERATED_VERSION}'
         + f' or downgrade your generated code using grpcio-tools<={GRPC_VERSION}.'
@@ -36,13 +36,13 @@ class WorkerServiceStub(object):
         """
         self.Hint = channel.unary_unary(
                 '/flotilla.WorkerService/Hint',
-                request_serializer=flotilla__pb2.HintRequest.SerializeToString,
-                response_deserializer=flotilla__pb2.HintResponse.FromString,
+                request_serializer=simple__flotilla_dot_flotilla__pb2.HintRequest.SerializeToString,
+                response_deserializer=simple__flotilla_dot_flotilla__pb2.HintResponse.FromString,
                 _registered_method=True)
         self.Answer = channel.unary_unary(
                 '/flotilla.WorkerService/Answer',
-                request_serializer=flotilla__pb2.AnswerRequest.SerializeToString,
-                response_deserializer=flotilla__pb2.AnswerResponse.FromString,
+                request_serializer=simple__flotilla_dot_flotilla__pb2.AnswerRequest.SerializeToString,
+                response_deserializer=simple__flotilla_dot_flotilla__pb2.AnswerResponse.FromString,
                 _registered_method=True)
 
 
@@ -66,13 +66,13 @@ def add_WorkerServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
             'Hint': grpc.unary_unary_rpc_method_handler(
                     servicer.Hint,
-                    request_deserializer=flotilla__pb2.HintRequest.FromString,
-                    response_serializer=flotilla__pb2.HintResponse.SerializeToString,
+                    request_deserializer=simple__flotilla_dot_flotilla__pb2.HintRequest.FromString,
+                    response_serializer=simple__flotilla_dot_flotilla__pb2.HintResponse.SerializeToString,
             ),
             'Answer': grpc.unary_unary_rpc_method_handler(
                     servicer.Answer,
-                    request_deserializer=flotilla__pb2.AnswerRequest.FromString,
-                    response_serializer=flotilla__pb2.AnswerResponse.SerializeToString,
+                    request_deserializer=simple__flotilla_dot_flotilla__pb2.AnswerRequest.FromString,
+                    response_serializer=simple__flotilla_dot_flotilla__pb2.AnswerResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -100,8 +100,8 @@ class WorkerService(object):
             request,
             target,
             '/flotilla.WorkerService/Hint',
-            flotilla__pb2.HintRequest.SerializeToString,
-            flotilla__pb2.HintResponse.FromString,
+            simple__flotilla_dot_flotilla__pb2.HintRequest.SerializeToString,
+            simple__flotilla_dot_flotilla__pb2.HintResponse.FromString,
             options,
             channel_credentials,
             insecure,
@@ -127,8 +127,8 @@ class WorkerService(object):
             request,
             target,
             '/flotilla.WorkerService/Answer',
-            flotilla__pb2.AnswerRequest.SerializeToString,
-            flotilla__pb2.AnswerResponse.FromString,
+            simple__flotilla_dot_flotilla__pb2.AnswerRequest.SerializeToString,
+            simple__flotilla_dot_flotilla__pb2.AnswerResponse.FromString,
             options,
             channel_credentials,
             insecure,
